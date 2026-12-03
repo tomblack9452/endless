@@ -6,25 +6,74 @@ the rival's ghost and sharing from the app added to 1.0.8's text). Every claim w
 what changed from the live text and why). Paste the text between the rules;
 Play counts every character, line breaks included.
 
-## Short description
+## App name
 
-80 characters at most. This one is 78:
+30 characters at most. Set in Main store listing > App name; this one is 29:
 
 ---
 
-One-thumb space runner: fly close, top the daily challenge and the weekly run.
+Endless Space: Spaceship Game
+
+---
+
+The name is the strongest search signal Play has. "Endless Space" alone matches
+almost no searches; "spaceship game" is one of the genre's most searched
+phrases. The icon and the game keep the short name. If installs don't move in
+four weeks, try `Endless Space: Space Runner` (27).
+
+## Search (ASO): what to do, and why (December 2026)
+
+Play ranks a listing on the words in its name (most), short description, then
+full description, and on how many people who see it install it and keep it.
+
+1. **Name, short description and the opening of the description** (above):
+   the searched words "spaceship", "space game", "endless runner" and
+   "offline" in the first lines, said once or twice each, never as a list
+   (Play penalises keyword stuffing, and "best", "#1", "free" or prices in the
+   name or icon are against its rules).
+2. **Store listing experiments** (Grow users > Store listing experiments):
+   test one thing at a time for 2 to 4 weeks, 50% of visitors: first the icon,
+   then the first two screenshots, then the short description.
+3. **Translations** (Grow users > Store presence > Translations): Play's
+   machine translation is free. Start with Spanish, Portuguese (Brazil),
+   German, French, Indonesian, Turkish and Hindi: big Android markets with
+   less competition for "spaceship game" in their own words.
+4. **A preview video** (Main store listing > Video): a YouTube link, shown
+   above the screenshots. `store-assets/ads/video/endless-space-landscape.mp4`
+   works; upload it to YouTube unlisted, no ads on it.
+5. **Promotional content** (Grow users > Promotional content): a card in
+   search and the Games tab for an event, a sale or a new season, free. Use it
+   for each season and the wreckage when it comes.
+6. **Ratings:** the in-app review prompt (1.0.15) asks after a new best;
+   answer every review in Play Console, low ones first: an answered review is
+   often changed, and Play shows replies on the listing.
+7. **Keep and bring back players:** Play weighs uninstalls and how long people
+   play. Crash-free sessions (Android vitals) and the first two minutes matter
+   more than any word on the listing.
+
+Check Grow users > Store performance > Search terms monthly: which words bring
+visitors and which of those install. Move the words that install into the
+short description; drop the ones that don't.
+
+## Short description
+
+80 characters at most. This one is 79:
+
+---
+
+Offline spaceship game: dodge rocks, fly close and race the weekly leaderboard.
 
 ---
 
 ## Full description
 
-4,000 characters at most. This one is about 3,830.
+4,000 characters at most. This one is about 3,940.
 
 ---
 
-Steer a small ship through canyons, ice fields, volcanic plains, asteroid belts and the decks of a great ship, faster and faster. One thumb, one ship, and a course that never ends.
+Fly a small spaceship through canyons, ice fields, volcanic plains, asteroid belts and the decks of a great ship, faster and faster. Endless Space is a one-thumb space game and endless runner: dodge rocks by a hair, chain near misses and see how far you can fly.
 
-Endless Space is a calm, quick arcade space game: an endless runner (an endless flyer, really) that comes down to reflexes and nerve. Drag, tap or tilt to steer, slip past rocks by a hair, and see how far you get.
+Play offline anywhere, on the bus or in bed. When you're online, race other pilots on a new weekly leaderboard and a daily challenge, as often as you like. Drag, tap or tilt to steer: easy to pick up, hard to put down.
 
 A NEW RANKED RUN EVERY WEEK
 Every Monday brings a new ranked course, the same for every pilot. Fly it as often as you like; your best counts. Race the ghost of your best run this week (and, if you like, the pilot just above you), climb your league's weekly leaderboard, and move up seven leagues, from bronze to grand champion. Leagues group pilots by their ship's upgrades, so you always race ships like yours. Tap a pilot on a leaderboard to see their service record: rank, runs and bests.
@@ -45,7 +94,7 @@ ZEN
 Just fly: a gentle speed, no score, and a crash simply fades and carries on.
 
 MAKE IT YOURS
-Over 160 looks for your ship: hulls, paints, markings, fins, engine colours, wing decals and flames, with new looks every season. Drag to spin your ship round in the hangar and the shop to see it from every side. Upgrade your thrusters, deflector, tractor beam and more with the credits you earn by flying.
+Over 160 looks for your spaceship: hulls, paints, markings, fins, engine colours, wing decals and flames, with new looks every season. Drag to spin your ship round in the hangar and the shop to see it from every side. Upgrade your thrusters, deflector, tractor beam and more with the credits you earn by flying.
 
 SOMETHING EVERY DAY
 A login calendar, three daily goals and five weekly ones, 53 achievements, a daily shop of looks, and a six-week season pass with a free track. Earn your way up 35 ranks, from recruit to general.
