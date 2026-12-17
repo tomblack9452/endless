@@ -50,7 +50,6 @@ const SHIP = `<g transform="translate(54 68)">
   <ellipse cx="0" cy="${NOTCH + W * 0.06}" rx="${W * 0.2}" ry="${W * 0.2}" fill="url(#glow)"/>
   <path d="M${-W * 0.07} ${NOTCH - 1} L0 ${NOTCH + W * 0.2} L${W * 0.07} ${NOTCH - 1} Z" fill="#f0a052"/>
   <path d="M${-W * 0.035} ${NOTCH - 1} L0 ${NOTCH + W * 0.12} L${W * 0.035} ${NOTCH - 1} Z" fill="#ffe2b0"/>
-  <path d="M0 ${TOP} L${-W / 2} ${BACK} L0 ${NOTCH} L${W / 2} ${BACK} Z" fill="none" stroke="#17131f" stroke-width="${W * 0.05}" stroke-linejoin="round"/>
   <path d="M0 ${TOP} L${-W / 2} ${BACK} L0 ${NOTCH} Z" fill="#f3ead9"/>
   <path d="M0 ${TOP} L${W / 2} ${BACK} L0 ${NOTCH} Z" fill="#bdb2a1"/>
 </g>`;
