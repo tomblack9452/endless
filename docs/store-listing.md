@@ -134,10 +134,10 @@ The first five are the best fit.
 
 ## Release notes for 1.0.16
 
-446 characters (500 at most):
+466 characters (500 at most):
 
 <en-GB>
-Fixed: record scores from pilots who fly close now reach the leaderboards, in endless and solo. A run with long near-miss chains could score past an old check on the server, and the boards quietly turned it down. Fixed: off the safe path at a canyon's mouth, the closing walls could trap you; now they guide you in. After a revive, your best counts the run as it stood at your first crash, as the boards do. Thanks to the pilot who reported both.
+Fixed: record scores from pilots who fly close now reach the leaderboards, in endless and solo. A run with long near-miss chains could score past an old check on the server, and the boards quietly turned it down. Fixed: off the safe path at a canyon's mouth, the closing walls could trap you; now they guide you in. After a revive, your best counts the run as it stood at your first crash, as the boards do. And a new app icon. Thanks to the pilot who reported both.
 </en-GB>
 
 ## Release notes for 1.0.15

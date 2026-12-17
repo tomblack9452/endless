@@ -15,7 +15,7 @@ store-assets/
 
 | File | Size | Goes in |
 |---|---|---|
-| `icon-512.png` | 512 × 512 | App icon |
+| `icon-512.png` | 512 × 512 | App icon ("into the sun", 1.0.16: drawn by `scripts/app-icon.mjs`, which also writes Android's launcher icons and the web build's) |
 | `feature-graphic.png` | 1024 × 500 | Feature graphic |
 | `screenshots/phone-01.png` … `phone-06.png` | 1080 × 1920 | Phone screenshots, in order (captions in [store-listing.md](../store-listing.md#screenshots)) |
 | `screenshots/tablet-01.png`, `tablet-02.png` | 1920 × 1080 | 7-inch and 10-inch tablet screenshots |
