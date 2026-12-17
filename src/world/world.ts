@@ -781,17 +781,24 @@ export class World {
    * nothing, and fall at the first chasm. Instead, once it's past the outside
    * of a wall, slide it across to the inside, through the walls (they don't
    * hit it meanwhile; obstacles still do).
+   *
+   * Where the walls close in (a canyon's mouth and its exit) they can sweep
+   * sideways faster than the ship steers at speed, so there they herd it
+   * instead: a ship near a wall is kept clear of it, never crushed.
    */
   private bringIn(dt: number): void {
-    const slot = ((Math.round(this.distance / STEP) % FLOOR_ROWS) + FLOOR_ROWS) % FLOOR_ROWS;
-    if (Math.abs(this.wallD[slot] - this.distance) > STEP * 0.6) {
+    const slot = this.wallRow(this.distance);
+    if (slot < 0) {
       this.bringingIn = false;
       return;
     }
     const B = TH.bringIn;
-    const lo = this.wallL[slot];
-    const hi = this.wallR[slot];
-    if (!this.bringingIn && this.shipX > lo - B.outside && this.shipX < hi + B.outside) return;
+    // Closing walls: keep clear of the next row's faces too, which are further in.
+    const next = this.wallHerd[slot] === 1 ? this.wallRow(this.distance + STEP) : -1;
+    const lo = next < 0 ? this.wallL[slot] : Math.max(this.wallL[slot], this.wallL[next]);
+    const hi = next < 0 ? this.wallR[slot] : Math.min(this.wallR[slot], this.wallR[next]);
+    const within = this.shipX > lo - B.outside && this.shipX < hi + B.outside;
+    if (!this.bringingIn && within && this.wallHerd[slot] === 0) return;
     const target = clamp(this.shipX, lo + B.inset, hi - B.inset);
     const gap = target - this.shipX;
     if (Math.abs(gap) < 0.01) {
@@ -811,8 +818,8 @@ export class World {
    * hit, but never out of the course. Returns true if the ship was pushed back.
    */
   clampToWalls(margin: number): boolean {
-    const slot = ((Math.round(this.distance / STEP) % FLOOR_ROWS) + FLOOR_ROWS) % FLOOR_ROWS;
-    if (Math.abs(this.wallD[slot] - this.distance) > STEP * 0.6) return false;
+    const slot = this.wallRow(this.distance);
+    if (slot < 0) return false;
     const lo = this.wallL[slot] + margin;
     const hi = this.wallR[slot] - margin;
     let dx = 0;
@@ -849,12 +856,29 @@ export class World {
     }
   }
 
-  /** Remember a row's inner wall faces (world x) for clampToWalls. */
-  private recordWalls(d: number, left: number, right: number): void {
+  /** The recorded wall row nearest distance `d` (rows aren't exactly a step apart), or -1 if none is near. */
+  private wallRow(d: number): number {
+    const s = Math.round(d / STEP);
+    let best = -1;
+    let gap = STEP * 0.6;
+    for (let k = s - 1; k <= s + 1; k++) {
+      const slot = ((k % FLOOR_ROWS) + FLOOR_ROWS) % FLOOR_ROWS;
+      const g = Math.abs(this.wallD[slot] - d);
+      if (g <= gap) {
+        gap = g;
+        best = slot;
+      }
+    }
+    return best;
+  }
+
+  /** Remember a row's inner wall faces (world x) for clampToWalls; `herd`: walls closing in (see bringIn). */
+  private recordWalls(d: number, left: number, right: number, herd = false): void {
     const slot = ((Math.round(d / STEP) % FLOOR_ROWS) + FLOOR_ROWS) % FLOOR_ROWS;
     this.wallD[slot] = d;
     this.wallL[slot] = left;
     this.wallR[slot] = right;
+    this.wallHerd[slot] = herd ? 1 : 0;
   }
 
   // Obstacles that just passed the ship closely (walls excluded), for scoring and sound.
@@ -1980,7 +2004,7 @@ export class World {
     else this.retargetOffset(d, maxOffset);
     this.moveLane(maxSlope, this.laneTarget, maxOffset);
     hw = hwAll;
-    this.recordWalls(d, this.cx - hw, this.cx + hw);
+    this.recordWalls(d, this.cx - hw, this.cx + hw, inMouth || left < c.exit);
     this.elevate(d, left, c.elevation, c.exit + 130, !chasm);
     // Upper and lower routes: once the island is up, one branch climbs and the other dips.
     if (this.liftPending && d >= this.splitStart) {
@@ -3341,6 +3365,7 @@ export class World {
   /** Remember this row's floor so the ship can fall through gaps (ring buffer by row). */
   private readonly wallD = new Float64Array(FLOOR_ROWS).fill(-Infinity);
   private readonly wallL = new Float32Array(FLOOR_ROWS);
+  private readonly wallHerd = new Uint8Array(FLOOR_ROWS);
   private readonly wallR = new Float32Array(FLOOR_ROWS);
 
   private recordFloor(d: number): void {

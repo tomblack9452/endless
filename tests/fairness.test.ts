@@ -273,6 +273,51 @@ describe('wide of the canyon mouth', () => {
     }
     expect(farOff).toBeGreaterThan(CONFIG.themes.canyon.mouthHalfWidth); // it really did come in wide
   });
+
+  // A player's report (1.0.16): off the safe lane at the canyon's mouth, the walls
+  // closed in faster than the ship could steer away and there was no way through.
+  it('a ship steering hard into the closing walls is herded in, never crushed', () => {
+    for (const side of [-1, 1]) {
+      const world = new World(new Scene(), new LivePalette());
+      const hooked = world as unknown as Hooked & {
+        theme: string;
+        themeStart: number;
+        lastDx: number;
+        solids: { hitTest(p: number, d: number, dx: number, walls: boolean): boolean }[];
+      };
+      const lanes: [number, number][] = [];
+      let mouth = Infinity;
+      const row = hooked.row.bind(world);
+      hooked.row = (d: number) => {
+        row(d);
+        lanes.push([d, hooked.lane]);
+        if (lanes.length > 600) lanes.shift();
+        if (mouth === Infinity && hooked.theme === 'canyon') mouth = hooked.themeStart;
+      };
+      world.reset(CONFIG.field.startClearance, true, 0, weeklyRun('2026-10-05').seed);
+      const runStart = world.distance;
+      const laneAt = (d: number): number => lanes.reduce((b, [rd, x]) => (Math.abs(rd - d) < Math.abs(b[0] - d) ? [rd, x] : b), [Infinity, 0])[1];
+      let eased = 0;
+      let pushed = 0;
+      for (let t = 0; t < 200; t += DT) {
+        const score = (world.distance - runStart) * CONFIG.score.pointsPerUnit;
+        const into = world.distance - mouth;
+        if (into > CONFIG.themes.canyon.mouth + 20) break;
+        const speed = speedAt(score);
+        // On the lane until the mouth, then hard towards one wall all the way through it.
+        const steer = into > -10 ? side : Math.max(-1, Math.min(1, (laneAt(world.distance + 3) - hooked.shipX) * 1.5));
+        eased += (steer - eased) * (1 - Math.exp(-CONFIG.steering.response * DT));
+        const prev = world.distance;
+        const before = hooked.shipX;
+        world.advance(DT, speed, eased * lateralSpeedAt(speed));
+        if (into > 0) pushed = Math.max(pushed, Math.abs(hooked.shipX - before - eased * lateralSpeedAt(speed) * DT));
+        const wallHit = world.hitTest(prev) && !hooked.solids.some((f) => f.hitTest(prev, world.distance, hooked.lastDx, false));
+        expect(wallHit, `crushed by the ${side < 0 ? 'left' : 'right'} wall ${Math.round(into)} into the mouth`).toBe(false);
+      }
+      expect(mouth).toBeLessThan(Infinity); // it reached a canyon
+      expect(pushed).toBeGreaterThan(0); // and the walls really did close on it
+    }
+  });
 });
 
 // Risk lanes (1.0.9): a narrow side path off the lane on open ground. The
