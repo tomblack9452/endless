@@ -227,12 +227,12 @@ paper background; no device frames.
 
 | File | Size | Caption | What it shows |
 |---|---|---|---|
-| `phone-01.png` | 1080 × 1920 | one thumb. endless sky. | open ground, level 3, the forest path |
-| `phone-02.png` | 1080 × 1920 | six places to fly | the ship's open deck, level 8 |
-| `phone-03.png` | 1080 × 1920 | a new ranked run every week | the title screen, with this week's ranked best |
+| `phone-01.png` | 1080 × 1920 | fly close. chain it to x10. | the asteroid belt, level 14: between two rocks on a x10 near-miss chain |
+| `phone-02.png` | 1080 × 1920 | dodge rocks. thread canyons. | the canyon, level 5, past boulders on a x10 chain |
+| `phone-03.png` | 1080 × 1920 | six places to fly | the ship's open deck, level 8 |
 | `phone-04.png` | 1080 × 1920 | 160+ looks for your ship | the hangar, paints |
-| `phone-05.png` | 1080 × 1920 | something new every day | goals: the login calendar and today's goals |
-| `phone-06.png` | 1080 × 1920 | climb the ranks | the service record |
+| `phone-05.png` | 1080 × 1920 | a new ranked run every week | the title screen, with this week's ranked best |
+| `phone-06.png` | 1080 × 1920 | something new every day | goals: the login calendar and today's goals |
 | `tablet-01.png` | 1920 × 1080 | six places to fly | the ice field, level 11, on a tablet held sideways |
 | `tablet-02.png` | 1920 × 1080 | 160+ looks for your ship | the hangar on a tablet held sideways |
 
@@ -242,6 +242,14 @@ ranked runs flown by the dev autopilot (the best this week, the runs on the
 record), and runs started with the dev panel's "start just before level N".
 The fps counter and dev link are hidden. The boards need the live server, so
 no leaderboard is shown and no other pilots appear anywhere.
+
+The phone set was reordered for 1.0.16: the first three (what Play search
+shows) are all flying, with bigger two-line captions, and the open-ground and
+service-record shots were dropped. The asteroid and canyon shots were taken
+with the dev autopilot steered to skim the nearest rock, which builds a real
+near-miss chain; the frames picked show the ship clear of every rock (none
+over lava or inside a rock). The interior, hangar, title and goals frames are
+the earlier captures, re-laid out.
 
 ## What was checked, and what changed
 
