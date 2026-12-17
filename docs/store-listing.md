@@ -67,7 +67,7 @@ Offline spaceship game: dodge rocks, fly close and race the weekly leaderboard.
 
 ## Full description
 
-4,000 characters at most. This one is about 3,940.
+4,000 characters at most. This one is 3,965.
 
 ---
 
@@ -110,7 +110,7 @@ PLAY YOUR WAY
 - Made for phones and tablets: on a tablet, play upright or on its side
 - Keep your progress with Google sign-in, and take it to a new phone
 
-Contains optional rewarded ads and in-app purchases.
+Contains ads and in-app purchases, including an optional monthly pilot's club.
 
 Questions, bugs or ideas? Write to tomblackdev@proton.me, or tap "send feedback" in the game's settings.
 
